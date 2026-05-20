@@ -29,6 +29,14 @@ const Home = () => {
     { name: 'Arecanut Dehusker', price: '₹700/day', img: dehuskerImg },
   ];
 
+  const scrollToSoilTest = (e) => {
+    e.preventDefault();
+    const element = document.getElementById('soil-test-section');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+
   return (
     <div>
       {/* Hero */}
@@ -46,6 +54,9 @@ const Home = () => {
               <Link to="/shop" className="btn-outline" style={{ padding: '.9rem 2rem', fontSize: '1.05rem', borderColor: '#fff', color: '#fff' }}>
                 <ShoppingBag size={20} /> Buy Products
               </Link>
+              <a href="#soil-test" onClick={scrollToSoilTest} className="btn-outline" style={{ padding: '.9rem 2rem', fontSize: '1.05rem', borderColor: 'var(--secondary)', color: 'var(--secondary)', background: 'rgba(255,255,255,0.08)' }}>
+                <Sprout size={20} /> Book Soil Test
+              </a>
             </div>
           </div>
         </div>
@@ -130,7 +141,7 @@ const Home = () => {
 
       {/* Soil Test Booking */}
       <FadeContent blur duration={600}>
-        <section style={{ padding: '4rem 0', background: '#fff' }}>
+        <section id="soil-test-section" style={{ padding: '4rem 0', background: '#fff' }}>
           <div className="container appointment-container">
             <div>
               <h2>Book a Soil Test</h2>
